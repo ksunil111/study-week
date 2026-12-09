@@ -82,6 +82,7 @@ h1{margin:0}
 .tag{font-size:13px;font-weight:700;color:#fff;background:var(--garnet);border-radius:6px;padding:2px 8px}
 .row{display:grid;grid-template-columns:30px max-content minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 14px;border-top:1px solid #ffffff0d;cursor:pointer;position:relative}
 .row:hover{background:#ffffff05}
+.row.brk{cursor:default;padding-block:9px}.row.brk:hover{background:none}.brk .tm,.brk .what b{color:#6f727a;font-weight:500;font-size:15px}
 .row input{position:absolute;opacity:0;width:1px;height:1px}
 .box{width:28px;height:28px;border-radius:7px;background:#050505;box-shadow:inset 0 2px 3px #000,0 1px 0 #ffffff1a;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .box svg{width:18px;height:18px;transform:scale(0) rotate(-90deg);transition:transform .5s cubic-bezier(.3,1.7,.4,1);filter:drop-shadow(0 1px 1px #000)}
@@ -177,40 +178,72 @@ h1{margin:0}
 {
 const SUB={phy:'AP Physics 1',pre:'AP Precalculus',wor:'AP World',csp:'AP CSP',env:'AICE Environmental',gen:'AICE General',de:'DE prep'};
 const DAYS=[
- {w:1,d:'2026-12-07',n:'Monday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-08',n:'Tuesday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-09',n:'Wednesday',m:'Robotics · home 7:30 · until 12'},
- {w:1,d:'2026-12-10',n:'Thursday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-11',n:'Friday',m:'Home 6:30 · until 12'},{w:1,d:'2026-12-12',n:'Saturday',m:'Home after 5:00 · until 12'},
- {w:1,d:'2026-12-13',n:'Sunday',m:'All day · until 12'},
+ {w:1,d:'2026-12-07',n:'Monday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-08',n:'Tuesday',m:'Home 5:00 · until 12:35'},{w:1,d:'2026-12-09',n:'Wednesday',m:'Robotics · home 7:30 · until 12:35'},
+ {w:1,d:'2026-12-10',n:'Thursday',m:'Home 5:00 · until 12:35'},{w:1,d:'2026-12-11',n:'Friday',m:'Home 6:30 · until 12:35'},{w:1,d:'2026-12-12',n:'Saturday',m:'Home 5:00 · until 12:35'},
+ {w:1,d:'2026-12-13',n:'Sunday',m:'From 9:00 am · until 12:35'},
  {w:2,d:'2026-12-14',n:'Monday',m:'Exams P1 & P2 · home 4:00 · until 11'},{w:2,d:'2026-12-15',n:'Tuesday',m:'Physics exam P5 · home 2:00 · until 11'},
  {w:2,d:'2026-12-16',n:'Wednesday',m:'CSP + Precalc exams · home 2:00 · until 11'},{w:2,d:'2026-12-17',n:'Thursday',m:'World + DE exams · last day'}];
+// a and b are hours from midnight of that day; 12:35 am the next morning is 24+7/12.
+// Rows with brk are meal breaks: shown, but not counted as sessions.
+const END=24+7/12;
 const S=[
  {id:'w1-mon',d:'2026-12-07',t:'5:45–7:15',a:17.75,b:19.25,s:'phy',n:'Practice problems and correct mistakes.'},
  {id:'w1-tue',d:'2026-12-08',t:'5:45–7:15',a:17.75,b:19.25,s:'pre',n:'Work through examples, then try problems without notes.'},
- {id:'w1-tue-b',d:'2026-12-08',t:'9:30–12:00',a:21.5,b:24,s:'phy',n:'Timed problem set, then rework every miss.'},
- {id:'w1-wed',d:'2026-12-09',t:'8:00–8:30',a:20,b:20.5,s:'gen',n:'Short 30-minute review. That is all it needs.'},
- {id:'w1-wed-b',d:'2026-12-09',t:'9:00–12:00',a:21,b:24,s:'phy',n:'Weakest unit first: notes, then problems.'},
- {id:'w1-thu',d:'2026-12-10',t:'5:30–8:30',a:17.5,b:20.5,s:'phy',n:'Free-response practice under time.'},
- {id:'w1-thu-b',d:'2026-12-10',t:'9:00–11:00',a:21,b:23,s:'env',n:'Review units and make recall sheets.'},
- {id:'w1-fri',d:'2026-12-11',t:'7:00–9:30',a:19,b:21.5,s:'phy',n:'Mixed multiple choice, then check solutions.'},
- {id:'w1-fri-b',d:'2026-12-11',t:'10:00–11:00',a:22,b:23,s:'env',n:'Diagrams, key terms, case studies.'},
- {id:'w1-sat',d:'2026-12-12',t:'5:30–7:30',a:17.5,b:19.5,s:'pre',n:'Hardest topics: examples, then problems without notes.'},
- {id:'w1-sat-b',d:'2026-12-12',t:'8:00–9:30',a:20,b:21.5,s:'csp',n:'Session 1 of 2. Concepts and practice questions.'},
- {id:'w1-sun-a',d:'2026-12-13',t:'10:00–11:30',a:10,b:11.5,s:'phy',n:'Full practice section, timed.'},
- {id:'w1-sun-b',d:'2026-12-13',t:'12:30–1:30',a:12.5,b:13.5,s:'env',n:'Last Environmental pass before Monday.'},
- {id:'w1-sun-c',d:'2026-12-13',t:'2:00–3:00',a:14,b:15,s:'pre',n:'Mixed practice.'},
- {id:'w1-sun-d',d:'2026-12-13',t:'3:30–5:30',a:15.5,b:17.5,s:'wor',n:'Big themes and periods, then a self-quiz.'},
- {id:'w2-mon-a',d:'2026-12-14',t:'4:30–5:30',a:16.5,b:17.5,s:'phy',n:'Final review: formula sheet and two FRQs.'},
- {id:'w2-mon-b',d:'2026-12-14',t:'6:00–7:30',a:18,b:19.5,s:'wor',n:'Essay outlines and key evidence.'},
- {id:'w2-tue-a',d:'2026-12-15',t:'2:30–4:00',a:14.5,b:16,s:'pre',n:'Final review: missed problems from earlier sessions.'},
- {id:'w2-tue-b',d:'2026-12-15',t:'4:30–6:00',a:16.5,b:18,s:'csp',n:'Session 2 of 2. CSP total: 3 hours.'},
- {id:'w2-wed-a',d:'2026-12-16',t:'2:30–4:00',a:14.5,b:16,s:'wor',n:'Final review: timeline and short answers.'},
- {id:'w2-wed-b',d:'2026-12-16',t:'4:30–6:30',a:16.5,b:18.5,s:'de',n:'Prep for the DE exam.'},
+ {id:'w1-tue-b',d:'2026-12-08',t:'9:30–12:35',a:21.5,b:END,s:'phy',n:'Timed problem set, then rework every miss.'},
+ {brk:1,d:'2026-12-09',t:'7:30–8:00',n:'Dinner'},
+ {id:'w1-wed-1',d:'2026-12-09',t:'8:00–10:15',a:20,b:22.25,s:'phy',n:'Weakest unit first: notes, then problems.'},
+ {id:'w1-wed-2',d:'2026-12-09',t:'10:25–12:35',a:22+5/12,b:END,s:'pre',n:'Work examples, then problems without notes.'},
+ {id:'w1-thu-1',d:'2026-12-10',t:'5:10–7:00',a:17+1/6,b:19,s:'phy',n:'Free-response practice under time.'},
+ {brk:1,d:'2026-12-10',t:'7:00–7:30',n:'Dinner'},
+ {id:'w1-thu-2',d:'2026-12-10',t:'7:30–9:30',a:19.5,b:21.5,s:'phy',n:'Mixed multiple choice, then check solutions.'},
+ {id:'w1-thu-3',d:'2026-12-10',t:'9:40–11:10',a:21+2/3,b:23+1/6,s:'env',n:'Review units and make recall sheets.'},
+ {id:'w1-thu-4',d:'2026-12-10',t:'11:20–12:35',a:23+1/3,b:END,s:'pre',n:'Redo the problems you missed this week.'},
+ {brk:1,d:'2026-12-11',t:'6:30–7:00',n:'Dinner'},
+ {id:'w1-fri-1',d:'2026-12-11',t:'7:00–9:00',a:19,b:21,s:'phy',n:'Rework every problem you missed this week.'},
+ {id:'w1-fri-2',d:'2026-12-11',t:'9:10–10:10',a:21+1/6,b:22+1/6,s:'env',n:'Diagrams, key terms, case studies.'},
+ {id:'w1-fri-3',d:'2026-12-11',t:'10:20–12:35',a:22+1/3,b:END,s:'wor',n:'Big themes and periods, then a self-quiz.'},
+ {id:'w1-sat-1',d:'2026-12-12',t:'5:10–6:40',a:17+1/6,b:18+2/3,s:'csp',n:'Session 1 of 2. Concepts and practice questions.'},
+ {brk:1,d:'2026-12-12',t:'6:40–7:10',n:'Dinner'},
+ {id:'w1-sat-2',d:'2026-12-12',t:'7:10–9:10',a:19+1/6,b:21+1/6,s:'phy',n:'One full practice section, timed.'},
+ {id:'w1-sat-3',d:'2026-12-12',t:'9:20–10:50',a:21+1/3,b:22+5/6,s:'pre',n:'Hardest topics: examples, then problems without notes.'},
+ {id:'w1-sat-4',d:'2026-12-12',t:'11:00–12:35',a:23,b:END,s:'wor',n:'Key turning points, period by period.'},
+ {id:'w1-sun-1',d:'2026-12-13',t:'9:00–11:00',a:9,b:11,s:'phy',n:'Full practice section, timed.'},
+ {id:'w1-sun-2',d:'2026-12-13',t:'11:10–12:30',a:11+1/6,b:12.5,s:'pre',n:'Mixed practice.'},
+ {brk:1,d:'2026-12-13',t:'12:30–1:15',n:'Lunch'},
+ {id:'w1-sun-3',d:'2026-12-13',t:'1:15–3:15',a:13.25,b:15.25,s:'phy',n:'Free-response under time, then grade it.'},
+ {id:'w1-sun-4',d:'2026-12-13',t:'3:25–4:55',a:15+5/12,b:16+11/12,s:'wor',n:'Compare and contrast across periods.'},
+ {id:'w1-sun-5',d:'2026-12-13',t:'5:05–6:35',a:17+1/12,b:18+7/12,s:'pre',n:'Practice set, then check every answer.'},
+ {brk:1,d:'2026-12-13',t:'6:35–7:15',n:'Dinner'},
+ {id:'w1-sun-6',d:'2026-12-13',t:'7:15–9:15',a:19.25,b:21.25,s:'phy',n:'Weakest two units, problems only.'},
+ {id:'w1-sun-7',d:'2026-12-13',t:'9:25–10:55',a:21+5/12,b:22+11/12,s:'env',n:'Last full Environmental pass before Monday.'},
+ {id:'w1-sun-8',d:'2026-12-13',t:'11:05–11:35',a:23+1/12,b:23+7/12,s:'gen',n:'Short 30-minute review. That is all it needs.'},
+ {id:'w1-sun-9',d:'2026-12-13',t:'11:45–12:35',a:23.75,b:END,s:'env',n:'Recall sheets one last time.'},
+ {id:'w2-mon-1',d:'2026-12-14',t:'4:10–6:10',a:16+1/6,b:18+1/6,s:'phy',n:'Final review: formula sheet and two FRQs.'},
+ {brk:1,d:'2026-12-14',t:'6:10–6:40',n:'Dinner'},
+ {id:'w2-mon-2',d:'2026-12-14',t:'6:40–8:40',a:18+2/3,b:20+2/3,s:'phy',n:'Mixed multiple choice under time.'},
+ {id:'w2-mon-3',d:'2026-12-14',t:'8:50–9:50',a:20+5/6,b:21+5/6,s:'phy',n:'Light pass over mistakes. No new material.'},
+ {id:'w2-mon-4',d:'2026-12-14',t:'10:00–11:00',a:22,b:23,s:'pre',n:'Light practice to keep it fresh.'},
+ {id:'w2-tue-1',d:'2026-12-15',t:'2:10–4:10',a:14+1/6,b:16+1/6,s:'pre',n:'Final review: missed problems from earlier sessions.'},
+ {id:'w2-tue-2',d:'2026-12-15',t:'4:20–5:50',a:16+1/3,b:17+5/6,s:'csp',n:'Session 2 of 2. CSP total: 3 hours.'},
+ {brk:1,d:'2026-12-15',t:'5:50–6:30',n:'Dinner'},
+ {id:'w2-tue-3',d:'2026-12-15',t:'6:30–8:30',a:18.5,b:20.5,s:'pre',n:'Timed practice set.'},
+ {id:'w2-tue-4',d:'2026-12-15',t:'8:40–9:40',a:20+2/3,b:21+2/3,s:'wor',n:'Essay outlines and key evidence.'},
+ {id:'w2-tue-5',d:'2026-12-15',t:'9:50–11:00',a:21+5/6,b:23,s:'pre',n:'Last look at formulas and missed problems.'},
+ {id:'w2-wed-1',d:'2026-12-16',t:'2:10–4:10',a:14+1/6,b:16+1/6,s:'wor',n:'Final review: timeline and short answers.'},
+ {id:'w2-wed-2',d:'2026-12-16',t:'4:20–6:00',a:16+1/3,b:18,s:'de',n:'Prep for the DE exam.'},
+ {brk:1,d:'2026-12-16',t:'6:00–6:40',n:'Dinner'},
+ {id:'w2-wed-3',d:'2026-12-16',t:'6:40–8:40',a:18+2/3,b:20+2/3,s:'wor',n:'Practice essay under time.'},
+ {id:'w2-wed-4',d:'2026-12-16',t:'8:50–9:50',a:20+5/6,b:21+5/6,s:'de',n:'Second DE pass.'},
+ {id:'w2-wed-5',d:'2026-12-16',t:'10:00–11:00',a:22,b:23,s:'wor',n:'Quick self-quiz, then sleep.'},
  {id:'w2-thu',d:'2026-12-17',t:'After school',a:null,b:null,s:null,label:'Last exams, then done',n:'No studying after. Rest.'}];
 const K='study-week-planner-v1';
 const get=id=>{try{return localStorage.getItem(K+':'+id)==='1'}catch(e){return false}};
 const put=(id,v)=>{try{localStorage.setItem(K+':'+id,v?'1':'0')}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const today=ymd(new Date());
+const ROLL=4;
+const studyNow=()=>{const d=new Date(),sd=new Date(d.getTime()-ROLL*3600e3),mid=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate());return {d,td:ymd(sd),nh:(d-mid)/3600e3}};
+const today=studyNow().td;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dlabel=d=>{const [y,m,dd]=d.split('-').map(Number);return `${MON[m-1]} ${dd}`};
 const xs='<svg viewBox="0 0 24 24" fill="#fff"><use href="#x"/></svg>';
@@ -219,12 +252,12 @@ const hrs=x=>{const h=Math.round(x*2)/2;return (h%1?h:h.toFixed(0))+' h'};
 const subName=s=>s.s?SUB[s.s]:s.label;
 
 const card=day=>{
-  const rows=S.filter(s=>s.d===day.d).map(s=>`<label class="row" for="${s.id}"><input type="checkbox" id="${s.id}"><span class="box">${xs}</span><span class="tm">${s.t}</span><span class="what"><b>${subName(s)}</b><em>${s.n}</em></span></label>`).join('');
+  const rows=S.filter(s=>s.d===day.d).map(s=>s.brk?`<div class="row brk"><span></span><span class="tm">${s.t}</span><span class="what"><b>${s.n}</b></span></div>`:`<label class="row" for="${s.id}"><input type="checkbox" id="${s.id}"><span class="box">${xs}</span><span class="tm">${s.t}</span><span class="what"><b>${subName(s)}</b><em>${s.n}</em></span></label>`).join('');
   const cls=day.d===today?' today':day.d<today?' past':'';
   const tag=day.d===today?'<span class="tag">Today</span>':'';
   return `<article class="card${cls}"><div class="glare"></div>${rv}<div class="ch"><h3>${day.n}</h3><span class="dt">${dlabel(day.d)}</span>${tag}<small>${day.m}</small></div>${rows}</article>`;
 };
-const weekHead=[['This week','Physics-heavy · study ends at 12'],['Next week','Exam week · study ends at 11']];
+const weekHead=[['This week','Physics-heavy · study ends at 12:35'],['Next week','Exam week · study ends at 11']];
 document.getElementById('weeks').innerHTML=[1,2].map(w=>`<section class="week"><div class="wh"><h2>${weekHead[w-1][0]}</h2><small>${weekHead[w-1][1]}</small></div><div class="days">${DAYS.filter(d=>d.w===w).map(card).join('')}</div></section>`).join('');
 
 const order=['phy','pre','wor','csp','env','gen','de'];
@@ -236,9 +269,9 @@ const timed=S.filter(s=>s.s);
 const studs=document.getElementById('studs');
 studs.innerHTML=timed.map((s,i)=>{const a=(i/timed.length)*Math.PI*2-Math.PI/2;const x=100+Math.cos(a)*97,y=100+Math.sin(a)*97;return `<use href="#x" x="${(x-4.5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="9" height="9" stroke="#000" stroke-width="1" data-s="${s.id}"/>`}).join('');
 
-const fmt=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return `${H%12||12}:${pad(M)} ${H<12?'am':'pm'}`};
+const fmt=h=>{const M=Math.round((h%1)*60),H=Math.floor(h)%24;return `${H%12||12}:${pad(M)} ${H<12?'am':'pm'}`};
 function nextUp(){
-  const d=new Date(),td=ymd(d),nh=d.getHours()+d.getMinutes()/60;
+  const {d,td,nh}=studyNow();
   const n=timed.find(s=>!get(s.id)&&(s.d>td||(s.d===td&&s.b>nh)));
   const sub=document.getElementById('nextSub'),wh=document.getElementById('nextWhen'),inn=document.getElementById('nextIn');
   if(!n){sub.textContent='Every session ticked';wh.textContent='Rest up for the exam.';inn.textContent='';return}
@@ -246,7 +279,7 @@ function nextUp(){
   const day=DAYS.find(x=>x.d===n.d);
   wh.textContent=(n.d===td?(n.a>=17?'Tonight':'Today'):day.n+' '+dlabel(n.d))+', '+fmt(n.a);
   if(n.d===td&&nh>=n.a){inn.textContent='Now';return}
-  const [y,m,dd]=n.d.split('-').map(Number);const st=new Date(y,m-1,dd,Math.floor(n.a),Math.round((n.a%1)*60));
+  const [y,m,dd]=n.d.split('-').map(Number);const st=new Date(y,m-1,dd).getTime()+Math.round(n.a*60)*60000;
   let mins=Math.max(0,Math.round((st-d)/60000));const D=Math.floor(mins/1440);mins-=D*1440;const H=Math.floor(mins/60),M=mins%60;
   inn.textContent=D?`${D}d ${H}h`:H?`${H}h ${pad(M)}m`:`${M}m`;
 }
