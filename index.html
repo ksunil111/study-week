@@ -177,28 +177,34 @@ h1{margin:0}
 {
 const SUB={phy:'AP Physics 1',pre:'AP Precalculus',wor:'AP World',csp:'AP CSP',env:'AICE Environmental',gen:'AICE General',de:'DE prep'};
 const DAYS=[
- {w:1,d:'2026-12-07',n:'Monday',m:'Home 5:00'},{w:1,d:'2026-12-08',n:'Tuesday',m:'Home 5:00'},{w:1,d:'2026-12-09',n:'Wednesday',m:'Robotics · home 7:30'},
- {w:1,d:'2026-12-10',n:'Thursday',m:'Home 5:00'},{w:1,d:'2026-12-11',n:'Friday',m:'Home 6:30'},{w:1,d:'2026-12-12',n:'Saturday',m:'Home after 5:00'},
- {w:1,d:'2026-12-13',n:'Sunday',m:'Breaks between blocks'},
- {w:2,d:'2026-12-14',n:'Monday',m:'Periods 1 & 2 · home 4:00'},{w:2,d:'2026-12-15',n:'Tuesday',m:'Periods 5 & 6 · home 2:00'},
- {w:2,d:'2026-12-16',n:'Wednesday',m:'Periods 3 & 4 · home 2:00'},{w:2,d:'2026-12-17',n:'Thursday',m:'Periods 7 & 8 · exam day'}];
+ {w:1,d:'2026-12-07',n:'Monday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-08',n:'Tuesday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-09',n:'Wednesday',m:'Robotics · home 7:30 · until 12'},
+ {w:1,d:'2026-12-10',n:'Thursday',m:'Home 5:00 · until 12'},{w:1,d:'2026-12-11',n:'Friday',m:'Home 6:30 · until 12'},{w:1,d:'2026-12-12',n:'Saturday',m:'Home after 5:00 · until 12'},
+ {w:1,d:'2026-12-13',n:'Sunday',m:'All day · until 12'},
+ {w:2,d:'2026-12-14',n:'Monday',m:'Exams P1 & P2 · home 4:00 · until 11'},{w:2,d:'2026-12-15',n:'Tuesday',m:'Physics exam P5 · home 2:00 · until 11'},
+ {w:2,d:'2026-12-16',n:'Wednesday',m:'CSP + Precalc exams · home 2:00 · until 11'},{w:2,d:'2026-12-17',n:'Thursday',m:'World + DE exams · last day'}];
 const S=[
  {id:'w1-mon',d:'2026-12-07',t:'5:45–7:15',a:17.75,b:19.25,s:'phy',n:'Practice problems and correct mistakes.'},
  {id:'w1-tue',d:'2026-12-08',t:'5:45–7:15',a:17.75,b:19.25,s:'pre',n:'Work through examples, then try problems without notes.'},
- {id:'w1-wed',d:'2026-12-09',t:'7:50–8:20',a:19.833,b:20.333,s:'gen',n:'Short 30-minute review.'},
- {id:'w1-thu',d:'2026-12-10',t:'5:45–7:15',a:17.75,b:19.25,s:'wor',n:'Review key topics and practise recall.'},
- {id:'w1-fri',d:'2026-12-11',t:'7:00–8:00',a:19,b:20,s:'phy',n:'One focused hour, then stop for the night.'},
- {id:'w1-sat',d:'2026-12-12',t:'5:45–7:15',a:17.75,b:19.25,s:'csp',n:'Session 1 of 2. Concepts and practice questions.'},
- {id:'w1-sun-a',d:'2026-12-13',t:'10:30–12:00',a:10.5,b:12,s:'phy',n:'Practise the hardest problem types.'},
- {id:'w1-sun-b',d:'2026-12-13',t:'1:00–2:30',a:13,b:14.5,s:'env',n:'Review a unit and make a short recall sheet.'},
- {id:'w1-sun-c',d:'2026-12-13',t:'3:00–4:30',a:15,b:16.5,s:'pre',n:'Session 2: finish with mixed practice.'},
- {id:'w2-mon-a',d:'2026-12-14',t:'4:45–6:15',a:16.75,b:18.25,s:'pre',n:'Mixed problems, then review errors.'},
- {id:'w2-mon-b',d:'2026-12-14',t:'6:45–7:45',a:18.75,b:19.75,s:'de',n:'One hour for the next DE assignment or test.'},
- {id:'w2-tue-a',d:'2026-12-15',t:'2:45–4:45',a:14.75,b:16.75,s:'phy',n:'Longest block: problems, then check solutions.'},
- {id:'w2-tue-b',d:'2026-12-15',t:'5:15–6:45',a:17.25,b:18.75,s:'env',n:'Diagrams, terms and practice questions.'},
- {id:'w2-wed-a',d:'2026-12-16',t:'2:45–4:15',a:14.75,b:16.25,s:'csp',n:'Session 2 of 2. CSP total: 3 hours.'},
- {id:'w2-wed-b',d:'2026-12-16',t:'4:45–6:15',a:16.75,b:18.25,s:'wor',n:'Key themes and a quick self-quiz.'},
- {id:'w2-thu',d:'2026-12-17',t:'After school',a:null,b:null,s:null,label:'Take the exam, then rest',n:'Optional: 30 minutes of light review only if you feel up to it.'}];
+ {id:'w1-tue-b',d:'2026-12-08',t:'9:30–12:00',a:21.5,b:24,s:'phy',n:'Timed problem set, then rework every miss.'},
+ {id:'w1-wed',d:'2026-12-09',t:'8:00–8:30',a:20,b:20.5,s:'gen',n:'Short 30-minute review. That is all it needs.'},
+ {id:'w1-wed-b',d:'2026-12-09',t:'9:00–12:00',a:21,b:24,s:'phy',n:'Weakest unit first: notes, then problems.'},
+ {id:'w1-thu',d:'2026-12-10',t:'5:30–8:30',a:17.5,b:20.5,s:'phy',n:'Free-response practice under time.'},
+ {id:'w1-thu-b',d:'2026-12-10',t:'9:00–11:00',a:21,b:23,s:'env',n:'Review units and make recall sheets.'},
+ {id:'w1-fri',d:'2026-12-11',t:'7:00–9:30',a:19,b:21.5,s:'phy',n:'Mixed multiple choice, then check solutions.'},
+ {id:'w1-fri-b',d:'2026-12-11',t:'10:00–11:00',a:22,b:23,s:'env',n:'Diagrams, key terms, case studies.'},
+ {id:'w1-sat',d:'2026-12-12',t:'5:30–7:30',a:17.5,b:19.5,s:'pre',n:'Hardest topics: examples, then problems without notes.'},
+ {id:'w1-sat-b',d:'2026-12-12',t:'8:00–9:30',a:20,b:21.5,s:'csp',n:'Session 1 of 2. Concepts and practice questions.'},
+ {id:'w1-sun-a',d:'2026-12-13',t:'10:00–11:30',a:10,b:11.5,s:'phy',n:'Full practice section, timed.'},
+ {id:'w1-sun-b',d:'2026-12-13',t:'12:30–1:30',a:12.5,b:13.5,s:'env',n:'Last Environmental pass before Monday.'},
+ {id:'w1-sun-c',d:'2026-12-13',t:'2:00–3:00',a:14,b:15,s:'pre',n:'Mixed practice.'},
+ {id:'w1-sun-d',d:'2026-12-13',t:'3:30–5:30',a:15.5,b:17.5,s:'wor',n:'Big themes and periods, then a self-quiz.'},
+ {id:'w2-mon-a',d:'2026-12-14',t:'4:30–5:30',a:16.5,b:17.5,s:'phy',n:'Final review: formula sheet and two FRQs.'},
+ {id:'w2-mon-b',d:'2026-12-14',t:'6:00–7:30',a:18,b:19.5,s:'wor',n:'Essay outlines and key evidence.'},
+ {id:'w2-tue-a',d:'2026-12-15',t:'2:30–4:00',a:14.5,b:16,s:'pre',n:'Final review: missed problems from earlier sessions.'},
+ {id:'w2-tue-b',d:'2026-12-15',t:'4:30–6:00',a:16.5,b:18,s:'csp',n:'Session 2 of 2. CSP total: 3 hours.'},
+ {id:'w2-wed-a',d:'2026-12-16',t:'2:30–4:00',a:14.5,b:16,s:'wor',n:'Final review: timeline and short answers.'},
+ {id:'w2-wed-b',d:'2026-12-16',t:'4:30–6:30',a:16.5,b:18.5,s:'de',n:'Prep for the DE exam.'},
+ {id:'w2-thu',d:'2026-12-17',t:'After school',a:null,b:null,s:null,label:'Last exams, then done',n:'No studying after. Rest.'}];
 const K='study-week-planner-v1';
 const get=id=>{try{return localStorage.getItem(K+':'+id)==='1'}catch(e){return false}};
 const put=(id,v)=>{try{localStorage.setItem(K+':'+id,v?'1':'0')}catch(e){}};
@@ -218,7 +224,7 @@ const card=day=>{
   const tag=day.d===today?'<span class="tag">Today</span>':'';
   return `<article class="card${cls}"><div class="glare"></div>${rv}<div class="ch"><h3>${day.n}</h3><span class="dt">${dlabel(day.d)}</span>${tag}<small>${day.m}</small></div>${rows}</article>`;
 };
-const weekHead=[['This week','School ends 3:30 · home around 5'],['Next week','Exams · home early Tuesday to Thursday']];
+const weekHead=[['This week','Physics-heavy · study ends at 12'],['Next week','Exam week · study ends at 11']];
 document.getElementById('weeks').innerHTML=[1,2].map(w=>`<section class="week"><div class="wh"><h2>${weekHead[w-1][0]}</h2><small>${weekHead[w-1][1]}</small></div><div class="days">${DAYS.filter(d=>d.w===w).map(card).join('')}</div></section>`).join('');
 
 const order=['phy','pre','wor','csp','env','gen','de'];
