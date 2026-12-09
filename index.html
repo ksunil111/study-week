@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Study Week</title>
+<meta name="claude:search" content="A two-week study planner made to look like black pebbled leather with stitched panels and sterling-silver cross rivets. The blackletter title is lit chrome that reflects a light following the cursor. Tick study sessions on day cards; a silver ring and per-subject hour bars fill, and the next session counts down. Also known as a study schedule, exam week checklist or homework planner.">
+<meta name="theme-color" content="#070707">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Study Week">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, made like a luxury object
+   IDEA a black pebbled-leather planner with stitched panels and sterling-silver cross hardware
+   PICTURE lit chrome blackletter title + a silver ring band, both reflecting a light that follows the cursor
+   COLOUR leather black, silver ink, one garnet accent for today and ticks
+   TYPE UnifrakturCook (engraved) + Inter Tight (readable text)
+   LAYOUT laptop: title across, ring + next-up + bars beneath; stitched day cards in two columns. phone: one column */
+:root{color-scheme:dark;--bg:#070707;--panel:#101012;--edge:#26272b;--ink:#f1f2f4;--soft:#c3c6cc;--mute:#a3a6ad;--garnet:#c8102e;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;background:var(--grain)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,#ffffff0a,transparent 60%),radial-gradient(100% 100% at 50% 50%,transparent 55%,#000000b0)}
+main{position:relative;z-index:1;width:min(1180px,100%);margin:auto;padding:max(20px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left))}
+h1{margin:0}
+#ttl{display:block;width:100%;height:auto;overflow:visible}
+.tt{font-family:"UnifrakturCook",serif;font-weight:700}
+.sh{fill:#000;opacity:.85;filter:blur(7px)}
+.lede{margin:4px 0 0;color:var(--soft);font-size:clamp(17px,1.6vw,19px);text-align:center}
+.dash{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ringwrap{position:relative;aspect-ratio:1;width:100%;max-width:280px;justify-self:center}
+.ringwrap svg{width:100%;height:100%;overflow:visible}
+.ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringtxt big{font:700 64px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ringtxt small{color:var(--mute);font-size:15px}
+.plaque{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:16px 22px;border-radius:14px;background:linear-gradient(180deg,#1b1c1f,#0d0d0f);border:1px solid #3a3c42;box-shadow:inset 0 1px 0 #ffffff1c,inset 0 -1px 0 #000,0 14px 30px -18px #000}
+.plaque .lb{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.plaque b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.01em}
+.plaque .when{color:var(--soft);white-space:nowrap}
+.plaque .in{grid-row:2/4;grid-column:2;font:700 clamp(26px,3vw,36px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.bars{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 28px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline}
+.bar b{font-weight:600;font-size:15px}
+.bar span{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:7px;border-radius:9px;background:#050505;box-shadow:inset 0 1px 2px #000,0 1px 0 #ffffff12;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(180deg,#fafafa,#a9adb4 40%,#4a4e55 55%,#d7dade);transition:width .7s cubic-bezier(.2,.9,.2,1)}
+.ticker{margin:clamp(30px,4vw,50px) calc(-1*max(4vw,16px));border-block:1px solid #1f2023;overflow:hidden;white-space:nowrap;padding:13px 0;background:#0a0a0b}
+.ticker div{display:inline-block;animation:tick 44s linear infinite;font:700 22px/1 "UnifrakturCook",serif;color:#b9bdc4}
+.ticker em{font-style:normal;color:#6b6f77;margin:0 20px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.week{margin-top:clamp(24px,3vw,40px)}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin-bottom:16px}
+.wh h2{font:700 clamp(36px,4.4vw,50px)/1.05 "UnifrakturCook",serif;margin:0;background:linear-gradient(180deg,#fff,#c3c7cd 45%,#6c7179 52%,#dfe2e6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000)}
+.wh small{color:var(--mute);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;border-radius:18px;padding:22px 26px 12px;background:radial-gradient(120% 90% at 30% 0%,#1a1a1d,#0d0d0f 70%);border:1px solid #000;box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 1px #ffffff08,0 24px 40px -26px #000,0 2px 0 #000;transition:transform .4s cubic-bezier(.2,.9,.2,1);isolation:isolate}
+.card>*{position:relative;z-index:1}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grain);opacity:.07;z-index:0}
+.card::after{content:"";position:absolute;inset:8px;border:1.5px dashed #ffffff26;border-radius:12px;pointer-events:none;z-index:0}
+.glare{position:absolute!important;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,-50%),#ffffff14,transparent 50%);opacity:0;transition:opacity .3s}
+.card:hover .glare{opacity:1}
+.rv{position:absolute!important;width:13px;height:13px;filter:drop-shadow(0 1px 1px #000)}
+.rv.a{top:14px;left:14px}.rv.b{top:14px;right:14px}.rv.c{bottom:14px;left:14px}.rv.d{bottom:14px;right:14px}
+.card.today{border-color:#5a0a16;box-shadow:inset 0 1px 0 #ffffff17,0 0 0 1px var(--garnet),0 0 40px -12px #c8102e,0 24px 40px -26px #000}
+.card.today::after{border-color:#c8102e66}
+.card.past{opacity:.6}
+.ch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 6px 14px}
+.ch h3{font:700 32px/1.05 "UnifrakturCook",serif;margin:0;color:#e9ebee;text-shadow:0 1px 0 #000,0 -1px 0 #ffffff14}
+.ch .dt{color:var(--soft);font-size:15px;white-space:nowrap}
+.ch small{margin-left:auto;margin-right:14px;color:var(--mute);font-size:14px}
+.tag{font-size:13px;font-weight:700;color:#fff;background:var(--garnet);border-radius:6px;padding:2px 8px}
+.row{display:grid;grid-template-columns:30px max-content minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 14px;border-top:1px solid #ffffff0d;cursor:pointer;position:relative}
+.row:hover{background:#ffffff05}
+.row input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:28px;height:28px;border-radius:7px;background:#050505;box-shadow:inset 0 2px 3px #000,0 1px 0 #ffffff1a;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.box svg{width:18px;height:18px;transform:scale(0) rotate(-90deg);transition:transform .5s cubic-bezier(.3,1.7,.4,1);filter:drop-shadow(0 1px 1px #000)}
+.row input:focus-visible+.box{outline:2px solid var(--soft);outline-offset:3px}
+.row input:checked+.box{background:radial-gradient(circle at 35% 30%,#e8163a,#6a0614);box-shadow:inset 0 1px 0 #ff8095,0 0 14px -2px #c8102e}
+.row input:checked+.box svg{transform:scale(1) rotate(0)}
+.tm{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:#dfe1e5;padding-top:1px}
+.what b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.what em{display:block;font-style:normal;font-size:15px;line-height:1.45;color:var(--mute);margin-top:2px}
+.row input:checked~.what b,.row input:checked~.tm{color:#7d8088;text-decoration:line-through;text-decoration-color:#c8102e;text-decoration-thickness:2px}
+.foot{margin-top:clamp(34px,4vw,56px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-top:1px solid #1f2023;padding-top:22px;color:var(--mute);font-size:15px}
+.foot p{margin:0;max-width:62ch}
+.btn{font:600 15px/1 "Inter Tight",sans-serif;color:var(--ink);background:linear-gradient(180deg,#26272b,#111113);border:1px solid #44464c;border-radius:12px;padding:14px 22px;min-height:44px;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff1f,0 6px 14px -8px #000;transition:border-color .2s}
+.btn:hover{border-color:#8d9199}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.btn.red{background:linear-gradient(180deg,#d2142f,#7a0717);border-color:#e0405a}
+.spark{position:fixed;width:8px;height:8px;pointer-events:none;z-index:50;background:linear-gradient(135deg,#fff,#8f949c);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:fly .8s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(180deg) scale(.15);opacity:0}}
+.cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:60;display:none;filter:drop-shadow(0 2px 3px #000)}
+.cur svg{width:100%;height:100%;transition:transform .35s cubic-bezier(.3,1.6,.4,1)}
+.cur.big svg{transform:scale(1.6) rotate(45deg)}
+.fine .cur{display:block}
+.fine,.fine *{cursor:none!important}
+.dlg{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:#000000c8;backdrop-filter:blur(6px);padding:16px}
+.dlg.on{display:grid}
+.dlg>div{background:#121214;border:1px solid var(--edge);border-radius:18px;padding:26px;max-width:380px;box-shadow:inset 0 1px 0 #ffffff17}
+.dlg h4{font:700 32px/1.1 "UnifrakturCook",serif;margin:0 0 8px}
+.dlg p{margin:0 0 20px;color:var(--soft)}
+.dlg nav{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.dash{grid-template-columns:minmax(0,1fr)}.ringwrap{max-width:240px}.ch small{margin-left:0;flex-basis:100%}.card{padding:20px 14px 10px}.row{padding:14px 8px}}
+@media(max-width:420px){.row{grid-template-columns:30px minmax(0,1fr)}.tm,.what{grid-column:2}.plaque{grid-template-columns:minmax(0,1fr)}.plaque .in{grid-row:auto;grid-column:1}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.card,.track i,.box svg{transition:none}.spark{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M9.5 1h5l-1.3 8.8 9.8-.3v5l-9.8-.3 1.3 8.8h-5l1.3-8.8-9.8.3v-5l9.8.3z"/></symbol>
+    <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#a3a8b0"/><stop offset=".5" stop-color="#383b41"/><stop offset=".62" stop-color="#d0d3d8"/><stop offset="1" stop-color="#7b8088"/>
+    </linearGradient>
+    <linearGradient id="chrT" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="200">
+      <stop offset="0" stop-color="#f4f5f7"/><stop offset=".34" stop-color="#a2a7af"/><stop offset=".5" stop-color="#25282d"/><stop offset=".58" stop-color="#8e939b"/><stop offset=".8" stop-color="#d9dce0"/><stop offset="1" stop-color="#5e636b"/>
+    </linearGradient>
+    <filter id="metal" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="7" specularConstant="1.15" specularExponent="26" lighting-color="#ffffff" result="s"><fePointLight id="lp" x="250" y="-60" z="240"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/>
+      <feComposite in="SourceGraphic" in2="sp" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/>
+    </filter>
+    <filter id="metal2" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.1" specularExponent="22" lighting-color="#ffffff" result="s"><fePointLight id="lp2" x="40" y="10" z="90"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/>
+      <feComposite in="SourceGraphic" in2="sp" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/>
+    </filter>
+  </defs>
+</svg>
+<div class="cur" id="cur"><svg viewBox="0 0 24 24" fill="url(#chr)" stroke="#000" stroke-width=".6"><use href="#x"/></svg></div>
+<main>
+  <header>
+    <h1><svg id="ttl" viewBox="0 0 1000 230" role="img" aria-label="Study Week">
+      <text class="tt sh" x="500" y="186" text-anchor="middle" font-size="200" textLength="940" lengthAdjust="spacingAndGlyphs">Study Week</text>
+      <text class="tt" x="500" y="176" text-anchor="middle" font-size="200" textLength="940" lengthAdjust="spacingAndGlyphs" fill="url(#chrT)" stroke="#0b0b0c" stroke-width="1.4" filter="url(#metal)">Study Week</text>
+    </svg></h1>
+    <p class="lede">Seven subjects, two weeks, one session at a time.</p>
+  </header>
+  <section class="dash">
+    <div class="ringwrap" aria-label="Sessions done">
+      <svg id="rsv" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#050505" stroke-width="16"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#ffffff10" stroke-width="16" stroke-dasharray="1 4.6"/>
+        <circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="url(#chr)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)" filter="url(#metal2)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.9,.2,1)"/>
+        <g id="studs"></g>
+      </svg>
+      <div class="ringtxt"><big id="pct">0%</big><small id="cnt">0 of 0 sessions</small></div>
+    </div>
+    <div>
+      <div class="plaque"><span class="lb">Next up</span><b id="nextSub">—</b><span class="when" id="nextWhen"></span><span class="in" id="nextIn">—</span></div>
+      <section class="bars" id="bars" aria-label="Hours by subject"></section>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+  <div id="weeks"></div>
+  <footer class="foot">
+    <p id="hint">Ticks save on this device. On iPhone: Share, then Add to Home Screen. On Android: menu, then Install app.</p>
+    <button class="btn" id="reset" data-mag>Clear all ticks</button>
+  </footer>
+</main>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div><h4 id="dlgT">Start over?</h4><p>This clears every tick on this device. The schedule stays.</p><nav><button class="btn red" id="yes">Clear ticks</button><button class="btn" id="no">Keep them</button></nav></div></div>
+<script>
+{
+const SUB={phy:'AP Physics 1',pre:'AP Precalculus',wor:'AP World',csp:'AP CSP',env:'AICE Environmental',gen:'AICE General',de:'DE prep'};
+const DAYS=[
+ {w:1,d:'2026-12-07',n:'Monday',m:'Home 5:00'},{w:1,d:'2026-12-08',n:'Tuesday',m:'Home 5:00'},{w:1,d:'2026-12-09',n:'Wednesday',m:'Robotics · home 7:30'},
+ {w:1,d:'2026-12-10',n:'Thursday',m:'Home 5:00'},{w:1,d:'2026-12-11',n:'Friday',m:'Home 6:30'},{w:1,d:'2026-12-12',n:'Saturday',m:'Home after 5:00'},
+ {w:1,d:'2026-12-13',n:'Sunday',m:'Breaks between blocks'},
+ {w:2,d:'2026-12-14',n:'Monday',m:'Periods 1 & 2 · home 4:00'},{w:2,d:'2026-12-15',n:'Tuesday',m:'Periods 5 & 6 · home 2:00'},
+ {w:2,d:'2026-12-16',n:'Wednesday',m:'Periods 3 & 4 · home 2:00'},{w:2,d:'2026-12-17',n:'Thursday',m:'Periods 7 & 8 · exam day'}];
+const S=[
+ {id:'w1-mon',d:'2026-12-07',t:'5:45–7:15',a:17.75,b:19.25,s:'phy',n:'Practice problems and correct mistakes.'},
+ {id:'w1-tue',d:'2026-12-08',t:'5:45–7:15',a:17.75,b:19.25,s:'pre',n:'Work through examples, then try problems without notes.'},
+ {id:'w1-wed',d:'2026-12-09',t:'7:50–8:20',a:19.833,b:20.333,s:'gen',n:'Short 30-minute review.'},
+ {id:'w1-thu',d:'2026-12-10',t:'5:45–7:15',a:17.75,b:19.25,s:'wor',n:'Review key topics and practise recall.'},
+ {id:'w1-fri',d:'2026-12-11',t:'7:00–8:00',a:19,b:20,s:'phy',n:'One focused hour, then stop for the night.'},
+ {id:'w1-sat',d:'2026-12-12',t:'5:45–7:15',a:17.75,b:19.25,s:'csp',n:'Session 1 of 2. Concepts and practice questions.'},
+ {id:'w1-sun-a',d:'2026-12-13',t:'10:30–12:00',a:10.5,b:12,s:'phy',n:'Practise the hardest problem types.'},
+ {id:'w1-sun-b',d:'2026-12-13',t:'1:00–2:30',a:13,b:14.5,s:'env',n:'Review a unit and make a short recall sheet.'},
+ {id:'w1-sun-c',d:'2026-12-13',t:'3:00–4:30',a:15,b:16.5,s:'pre',n:'Session 2: finish with mixed practice.'},
+ {id:'w2-mon-a',d:'2026-12-14',t:'4:45–6:15',a:16.75,b:18.25,s:'pre',n:'Mixed problems, then review errors.'},
+ {id:'w2-mon-b',d:'2026-12-14',t:'6:45–7:45',a:18.75,b:19.75,s:'de',n:'One hour for the next DE assignment or test.'},
+ {id:'w2-tue-a',d:'2026-12-15',t:'2:45–4:45',a:14.75,b:16.75,s:'phy',n:'Longest block: problems, then check solutions.'},
+ {id:'w2-tue-b',d:'2026-12-15',t:'5:15–6:45',a:17.25,b:18.75,s:'env',n:'Diagrams, terms and practice questions.'},
+ {id:'w2-wed-a',d:'2026-12-16',t:'2:45–4:15',a:14.75,b:16.25,s:'csp',n:'Session 2 of 2. CSP total: 3 hours.'},
+ {id:'w2-wed-b',d:'2026-12-16',t:'4:45–6:15',a:16.75,b:18.25,s:'wor',n:'Key themes and a quick self-quiz.'},
+ {id:'w2-thu',d:'2026-12-17',t:'After school',a:null,b:null,s:null,label:'Take the exam, then rest',n:'Optional: 30 minutes of light review only if you feel up to it.'}];
+const K='study-week-planner-v1';
+const get=id=>{try{return localStorage.getItem(K+':'+id)==='1'}catch(e){return false}};
+const put=(id,v)=>{try{localStorage.setItem(K+':'+id,v?'1':'0')}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=ymd(new Date());
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dlabel=d=>{const [y,m,dd]=d.split('-').map(Number);return `${MON[m-1]} ${dd}`};
+const xs='<svg viewBox="0 0 24 24" fill="#fff"><use href="#x"/></svg>';
+const rv=['a','b','c','d'].map(c=>`<svg class="rv ${c}" viewBox="0 0 24 24" fill="url(#chr)" stroke="#000" stroke-width=".8" aria-hidden="true"><use href="#x"/></svg>`).join('');
+const hrs=x=>{const h=Math.round(x*2)/2;return (h%1?h:h.toFixed(0))+' h'};
+const subName=s=>s.s?SUB[s.s]:s.label;
+
+const card=day=>{
+  const rows=S.filter(s=>s.d===day.d).map(s=>`<label class="row" for="${s.id}"><input type="checkbox" id="${s.id}"><span class="box">${xs}</span><span class="tm">${s.t}</span><span class="what"><b>${subName(s)}</b><em>${s.n}</em></span></label>`).join('');
+  const cls=day.d===today?' today':day.d<today?' past':'';
+  const tag=day.d===today?'<span class="tag">Today</span>':'';
+  return `<article class="card${cls}"><div class="glare"></div>${rv}<div class="ch"><h3>${day.n}</h3><span class="dt">${dlabel(day.d)}</span>${tag}<small>${day.m}</small></div>${rows}</article>`;
+};
+const weekHead=[['This week','School ends 3:30 · home around 5'],['Next week','Exams · home early Tuesday to Thursday']];
+document.getElementById('weeks').innerHTML=[1,2].map(w=>`<section class="week"><div class="wh"><h2>${weekHead[w-1][0]}</h2><small>${weekHead[w-1][1]}</small></div><div class="days">${DAYS.filter(d=>d.w===w).map(card).join('')}</div></section>`).join('');
+
+const order=['phy','pre','wor','csp','env','gen','de'];
+const t=order.map(k=>SUB[k]).join('<em>✠</em>');
+document.getElementById('tick').innerHTML=`${t}<em>✠</em>${t}<em>✠</em>`;
+
+const boxes=[...document.querySelectorAll('.row input')];
+const timed=S.filter(s=>s.s);
+const studs=document.getElementById('studs');
+studs.innerHTML=timed.map((s,i)=>{const a=(i/timed.length)*Math.PI*2-Math.PI/2;const x=100+Math.cos(a)*97,y=100+Math.sin(a)*97;return `<use href="#x" x="${(x-4.5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="9" height="9" stroke="#000" stroke-width="1" data-s="${s.id}"/>`}).join('');
+
+const fmt=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return `${H%12||12}:${pad(M)} ${H<12?'am':'pm'}`};
+function nextUp(){
+  const d=new Date(),td=ymd(d),nh=d.getHours()+d.getMinutes()/60;
+  const n=timed.find(s=>!get(s.id)&&(s.d>td||(s.d===td&&s.b>nh)));
+  const sub=document.getElementById('nextSub'),wh=document.getElementById('nextWhen'),inn=document.getElementById('nextIn');
+  if(!n){sub.textContent='Every session ticked';wh.textContent='Rest up for the exam.';inn.textContent='';return}
+  sub.textContent=SUB[n.s];
+  const day=DAYS.find(x=>x.d===n.d);
+  wh.textContent=(n.d===td?(n.a>=17?'Tonight':'Today'):day.n+' '+dlabel(n.d))+', '+fmt(n.a);
+  if(n.d===td&&nh>=n.a){inn.textContent='Now';return}
+  const [y,m,dd]=n.d.split('-').map(Number);const st=new Date(y,m-1,dd,Math.floor(n.a),Math.round((n.a%1)*60));
+  let mins=Math.max(0,Math.round((st-d)/60000));const D=Math.floor(mins/1440);mins-=D*1440;const H=Math.floor(mins/60),M=mins%60;
+  inn.textContent=D?`${D}d ${H}h`:H?`${H}h ${pad(M)}m`:`${M}m`;
+}
+function refresh(){
+  let done=0;
+  boxes.forEach(b=>{b.checked=get(b.id);if(b.checked)done++});
+  const p=boxes.length?Math.round(done/boxes.length*100):0;
+  document.getElementById('arc').style.strokeDashoffset=100-p;
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('cnt').textContent=`${done} of ${boxes.length} sessions`;
+  studs.querySelectorAll('use').forEach(u=>u.setAttribute('fill',get(u.dataset.s)?'#e8163a':'#2e3035'));
+  document.getElementById('bars').innerHTML=order.map(k=>{const ss=timed.filter(s=>s.s===k);const plan=ss.reduce((a,s)=>a+s.b-s.a,0);const got=ss.filter(s=>get(s.id)).reduce((a,s)=>a+s.b-s.a,0);return `<div class="bar"><b>${SUB[k]}</b><span>${hrs(got)} of ${hrs(plan)}</span><div class="track"><i style="width:${plan?got/plan*100:0}%"></i></div></div>`}).join('');
+  nextUp();
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el){
+  if(calm)return;
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<14;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*Math.PI*2,dist=28+Math.random()*48;s.style.left=cx-4+'px';s.style.top=cy-4+'px';s.style.setProperty('--dx',Math.cos(a)*dist+'px');s.style.setProperty('--dy',Math.sin(a)*dist+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),850)}
+}
+boxes.forEach(b=>b.addEventListener('change',()=>{put(b.id,b.checked);if(b.checked)burst(b.nextElementSibling);refresh()}));
+
+const dlg=document.getElementById('dlg');
+document.getElementById('reset').onclick=()=>{dlg.classList.add('on');document.getElementById('no').focus()};
+document.getElementById('no').onclick=()=>dlg.classList.remove('on');
+document.getElementById('yes').onclick=()=>{boxes.forEach(b=>{try{localStorage.removeItem(K+':'+b.id)}catch(e){}});dlg.classList.remove('on');refresh()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
+
+const ttl=document.getElementById('ttl'),lp=document.getElementById('lp'),rsv=document.getElementById('rsv'),lp2=document.getElementById('lp2');
+let mx=innerWidth*.3,my=-200,queued=false;
+const light=()=>{queued=false;
+  const a=ttl.getBoundingClientRect();lp.setAttribute('x',((mx-a.left)/a.width*1000).toFixed(0));lp.setAttribute('y',((my-a.top)/a.height*230).toFixed(0));
+  const b=rsv.getBoundingClientRect();lp2.setAttribute('x',((mx-b.left)/b.width*200).toFixed(0));lp2.setAttribute('y',((my-b.top)/b.height*200).toFixed(0));};
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!queued){queued=true;requestAnimationFrame(light)}},{passive:true});
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(light)}},{passive:true});
+light();
+
+if(matchMedia('(pointer: fine)').matches&&!calm){
+  document.body.classList.add('fine');
+  const cur=document.getElementById('cur');
+  let cx=mx,cy=my;
+  const loop=()=>{cx+=(mx-cx)*.28;cy+=(my-cy)*.28;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+  document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('button,label,a')));
+  document.querySelectorAll('.card').forEach(c=>{
+    const g=c.querySelector('.glare');
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform=`perspective(1000px) rotateX(${((.5-py)*4).toFixed(2)}deg) rotateY(${((px-.5)*5).toFixed(2)}deg)`;g.style.setProperty('--gx',px*100+'%');g.style.setProperty('--gy',py*100+'%')});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+  document.querySelectorAll('[data-mag]').forEach(m=>{
+    m.style.transition='transform .4s cubic-bezier(.2,.9,.2,1),border-color .2s';
+    m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-(r.left+r.width/2))*.3}px,${(e.clientY-(r.top+r.height/2))*.3}px)`});
+    m.addEventListener('pointerleave',()=>{m.style.transform=''});
+  });
+}
+const ua=navigator.userAgent,hint=document.getElementById('hint');
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)hint.textContent='Running as an app. Ticks save on this device.';
+else if(/iPhone|iPad/.test(ua))hint.textContent='Ticks save on this device. To install: open in Safari, tap Share, then Add to Home Screen.';
+else if(/Android/.test(ua))hint.textContent='Ticks save on this device. To install: Chrome menu, then Install app.';
+refresh();
+setInterval(nextUp,30000);
+document.fonts&&document.fonts.ready.then(light);
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
